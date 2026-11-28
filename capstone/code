@@ -1,0 +1,1591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Lab Monitoring System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #4f46e5;
+    --dark: #172033;
+    --muted: #7b8497;
+    --bg: #f4f6fb;
+    --white: #ffffff;
+    --green: #16a36a;
+    --red: #e34b59;
+    --orange: #e99a32;
+    --border: #e9edf4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    background: #171d32;
+    color: white;
+    padding: 25px 17px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 35px;
+}
+
+.logo-icon {
+    background: var(--primary);
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.logo h2 {
+    font-size: 16px;
+}
+
+.logo p {
+    color: #9ca7c1;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.nav-label {
+    color: #7f8aa6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 10px 12px;
+}
+
+.nav-item {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #aeb8ce;
+    padding: 13px 14px;
+    margin-bottom: 6px;
+    border-radius: 9px;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    transition: .2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #303b5d;
+    color: white;
+}
+
+.nav-item.active {
+    border-left: 3px solid #818cf8;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    background: #252e49;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.sidebar-bottom p {
+    font-size: 11px;
+    color: #b9c2d6;
+    line-height: 1.6;
+}
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+}
+
+.topbar {
+    background: white;
+    height: 75px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 35px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.topbar h2 {
+    font-size: 19px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    background: #e8eaff;
+    color: var(--primary);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.admin-profile strong {
+    font-size: 12px;
+}
+
+.admin-profile small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.content {
+    padding: 30px 35px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.welcome h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.date-display {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 11px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 21px;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.blue { background: #e9ebff; }
+.green { background: #e2f8ed; }
+.orange { background: #fff1dc; }
+.red { background: #ffe8e9; }
+
+.stat-card h3 {
+    font-size: 27px;
+    margin-top: 16px;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 23px;
+    margin-bottom: 22px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.panel-heading h3 {
+    font-size: 15px;
+}
+
+.panel-heading p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--primary);
+    color: white;
+}
+
+.btn:hover {
+    opacity: .88;
+}
+
+.btn-light {
+    background: #eef0ff;
+    color: var(--primary);
+}
+
+.btn-danger {
+    background: #fff0f0;
+    color: var(--red);
+}
+
+.btn-small {
+    padding: 7px 11px;
+    font-size: 11px;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.lab-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.lab-card {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 17px;
+}
+
+.lab-card h4 {
+    font-size: 13px;
+}
+
+.lab-card p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.progress {
+    background: #edf0f5;
+    height: 7px;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.lab-numbers {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 600px;
+}
+
+th {
+    color: #8490a4;
+    background: #f9faff;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    text-align: left;
+    padding: 13px;
+}
+
+td {
+    padding: 15px 13px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.available {
+    color: #128452;
+    background: #e4f8ee;
+}
+
+.reserved {
+    color: #b47716;
+    background: #fff4df;
+}
+
+.occupied {
+    color: #d14b56;
+    background: #ffebed;
+}
+
+.unavailable {
+    color: #667085;
+    background: #edf0f4;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfe3ed;
+    border-radius: 8px;
+    font-size: 12px;
+    font-family: inherit;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+}
+
+.form-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.computer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.computer {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.computer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.computer-icon {
+    font-size: 25px;
+}
+
+.computer h4 {
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+.computer p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.computer .status {
+    margin-top: 12px;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.metric {
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.metric strong {
+    font-size: 24px;
+}
+
+.metric p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.metric-bar {
+    height: 8px;
+    background: #edf0f5;
+    border-radius: 10px;
+    margin-top: 13px;
+    overflow: hidden;
+}
+
+.metric-bar span {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+}
+
+.filter-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.filter-row input,
+.filter-row select {
+    border: 1px solid var(--border);
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    background: white;
+}
+
+.empty {
+    padding: 35px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.notice {
+    padding: 13px 15px;
+    background: #f0f1ff;
+    color: #4545a5;
+    border-radius: 8px;
+    font-size: 11px;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #18223a;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 9px;
+    font-size: 12px;
+    display: none;
+    z-index: 20;
+}
+
+.mobile-menu {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+@media(max-width:1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .computer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width:800px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+    .mobile-menu {
+        display: block;
+    }
+    .topbar {
+        padding: 0 18px;
+    }
+    .content {
+        padding: 22px 16px;
+    }
+    .grid-two {
+        grid-template-columns: 1fr;
+    }
+    .lab-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .computer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:500px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .stat-card {
+        padding: 14px;
+    }
+    .stat-card h3 {
+        font-size: 22px;
+    }
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .lab-summary {
+        grid-template-columns: 1fr;
+    }
+    .computer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .topbar h2 {
+        font-size: 14px;
+    }
+    .admin-profile small {
+        display: none;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+    <div class="logo">
+        <div class="logo-icon">💻</div>
+        <div>
+            <h2>Campus Monitor</h2>
+            <p>LAB MANAGEMENT SYSTEM</p>
+        </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+    <button class="nav-item active" data-page="dashboard">📊 Dashboard</button>
+    <button class="nav-item" data-page="labs">🏢 Laboratory Monitoring</button>
+    <button class="nav-item" data-page="computers">🖥️ Computer Status</button>
+    <button class="nav-item" data-page="reserve">📅 Reserve Computer</button>
+    <button class="nav-item" data-page="history">📋 Usage History</button>
+
+    <div class="nav-label">MANAGEMENT</div>
+    <button class="nav-item" data-page="metrics">📈 Resource Metrics</button>
+    <button class="nav-item" data-page="admin">⚙️ Administration</button>
+
+    <div class="sidebar-bottom">
+        <p>🎓 SIMATS ENGINEERING</p>
+        <p>Campus Computer Resource Monitoring System</p>
+        <p style="margin-top:8px">System Version 1.0</p>
+    </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div style="display:flex;align-items:center;gap:13px">
+        <button class="mobile-menu" id="menuButton">☰</button>
+        <h2 id="pageTitle">Dashboard Overview</h2>
+    </div>
+    <div class="topbar-right">
+        <div class="admin-profile">
+            <div class="avatar">NM</div>
+            <div>
+                <strong>N. Mukesh</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="content">
+
+<section class="page active" id="dashboard">
+    <div class="welcome">
+        <div>
+            <h1>Welcome to Campus Monitor 👋</h1>
+            <p>Monitor laboratory computers and manage campus resources.</p>
+        </div>
+        <div class="date-display" id="currentDate"></div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Total Computers</p>
+                <div class="stat-icon blue">💻</div>
+            </div>
+            <h3 id="totalCount">0</h3>
+            <p>Registered computers</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Available</p>
+                <div class="stat-icon green">✓</div>
+            </div>
+            <h3 id="availableCount">0</h3>
+            <p>Ready for reservation</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Reserved</p>
+                <div class="stat-icon orange">📅</div>
+            </div>
+            <h3 id="reservedCount">0</h3>
+            <p>Currently booked</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Occupied</p>
+                <div class="stat-icon red">👤</div>
+            </div>
+            <h3 id="occupiedCount">0</h3>
+            <p>Currently in use</p>
+        </div>
+    </div>
+
+    <div class="grid-two">
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Laboratory Overview</h3>
+                    <p>Computer availability by laboratory</p>
+                </div>
+                <button class="btn btn-light btn-small" onclick="showPage('labs')">View All</button>
+            </div>
+            <div class="lab-summary" id="dashboardLabs"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Resource Utilisation</h3>
+                    <p>Sample monitoring metrics</p>
+                </div>
+            </div>
+            <div class="metric-grid">
+                <div class="metric">
+                    <strong id="cpuValue">35%</strong>
+                    <p>CPU Usage</p>
+                    <div class="metric-bar"><span id="cpuBar" style="width:35%"></span></div>
+                </div>
+                <div class="metric">
+                    <strong id="memoryValue">52%</strong>
+                    <p>Memory Usage</p>
+                    <div class="metric-bar"><span id="memoryBar" style="width:52%"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Recent Reservations</h3>
+                <p>Latest computer reservation activities</p>
+            </div>
+            <button class="btn btn-light btn-small" onclick="showPage('history')">View History</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Student Name</th>
+                        <th>Computer</th>
+                        <th>Laboratory</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentBookings"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="labs">
+    <div class="welcome">
+        <div>
+            <h1>Laboratory Monitoring</h1>
+            <p>Monitor all computer laboratories on campus.</p>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Laboratory Status</h3>
+                <p>Availability and usage in each laboratory</p>
+            </div>
+        </div>
+        <div class="lab-summary" id="allLabs"></div>
+    </div>
+</section>
+
+<section class="page" id="computers">
+    <div class="welcome">
+        <div>
+            <h1>Computer Status</h1>
+            <p>Check the current availability of every computer.</p>
+        </div>
+        <button class="btn" onclick="showPage('reserve')">+ Reserve Computer</button>
+    </div>
+    <div class="filter-row">
+        <input type="text" id="computerSearch" placeholder="Search computer...">
+        <select id="computerFilter">
+            <option value="All">All Status</option>
+            <option value="Available">Available</option>
+            <option value="Reserved">Reserved</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Unavailable">Unavailable</option>
+        </select>
+        <select id="labFilter">
+            <option value="All">All Laboratories</option>
+            <option value="Computer Lab 1">Computer Lab 1</option>
+            <option value="Computer Lab 2">Computer Lab 2</option>
+            <option value="Computer Lab 3">Computer Lab 3</option>
+        </select>
+    </div>
+    <div class="computer-grid" id="computerGrid"></div>
+</section>
+
+<section class="page" id="reserve">
+    <div class="welcome">
+        <div>
+            <h1>Reserve a Computer</h1>
+            <p>Book a laboratory computer for your academic work.</p>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Reservation Form</h3>
+                <p>Enter the details to request a computer.</p>
+            </div>
+            <span>📅</span>
+        </div>
+
+        <div class="notice">
+            Please select a laboratory, computer and time slot. The system automatically checks existing reservations to prevent overlapping bookings.
+        </div>
+
+        <form id="bookingForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Student / Staff Name</label>
+                    <input type="text" id="studentName" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Register Number / Staff ID</label>
+                    <input type="text" id="registerNumber" placeholder="Enter ID" required>
+                </div>
+                <div class="form-group">
+                    <label>Laboratory</label>
+                    <select id="bookingLab" required>
+                        <option value="">Select Laboratory</option>
+                        <option>Computer Lab 1</option>
+                        <option>Computer Lab 2</option>
+                        <option>Computer Lab 3</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Computer</label>
+                    <select id="bookingComputer" required>
+                        <option value="">Select Computer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Reservation Date</label>
+                    <input type="date" id="bookingDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Start Time</label>
+                    <input type="time" id="startTime" required>
+                </div>
+                <div class="form-group">
+                    <label>End Time</label>
+                    <input type="time" id="endTime" required>
+                </div>
+                <div class="form-group">
+                    <label>Purpose</label>
+                    <select id="purpose" required>
+                        <option value="">Select Purpose</option>
+                        <option>Programming Practice</option>
+                        <option>Project Development</option>
+                        <option>Research Work</option>
+                        <option>Laboratory Session</option>
+                        <option>Other Academic Work</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn">Confirm Reservation</button>
+                <button type="reset" class="btn btn-light">Clear Form</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="page" id="history">
+    <div class="welcome">
+        <div>
+            <h1>Usage History</h1>
+            <p>View all computer reservations and usage records.</p>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Reservation Records</h3>
+                <p>All recorded booking activities</p>
+            </div>
+            <button class="btn btn-light btn-small" onclick="exportHistory()">Export CSV</button>
+        </div>
+        <div class="filter-row">
+            <input type="text" id="historySearch" placeholder="Search name, ID or computer...">
+            <select id="historyStatus">
+                <option value="All">All Records</option>
+                <option value="Reserved">Reserved</option>
+                <option value="Occupied">Occupied</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Name</th>
+                        <th>Register ID</th>
+                        <th>Computer</th>
+                        <th>Laboratory</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Purpose</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="metrics">
+    <div class="welcome">
+        <div>
+            <h1>Resource Monitoring</h1>
+            <p>Simulated CPU and memory resource utilisation.</p>
+        </div>
+        <span class="date-display">Demo Monitoring</span>
+    </div>
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>CPU Usage</p>
+                <div class="stat-icon blue">⚙️</div>
+            </div>
+            <h3 id="cpuBig">35%</h3>
+            <p>Simulated processor usage</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Memory Usage</p>
+                <div class="stat-icon green">🧠</div>
+            </div>
+            <h3 id="memoryBig">52%</h3>
+            <p>Simulated memory usage</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Active Sessions</p>
+                <div class="stat-icon orange">👥</div>
+            </div>
+            <h3 id="activeSessions">0</h3>
+            <p>Occupied computers</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Lab Utilisation</p>
+                <div class="stat-icon red">📊</div>
+            </div>
+            <h3 id="utilisation">0%</h3>
+            <p>Occupied computer percentage</p>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>System Resource Statistics</h3>
+                <p>Automatically refreshed demonstration values</p>
+            </div>
+            <button class="btn btn-light btn-small" onclick="updateMetrics()">Refresh Metrics</button>
+        </div>
+        <div class="metric-grid">
+            <div class="metric">
+                <strong id="cpuValue2">35%</strong>
+                <p>CPU Utilisation</p>
+                <div class="metric-bar"><span id="cpuBar2" style="width:35%"></span></div>
+            </div>
+            <div class="metric">
+                <strong id="memoryValue2">52%</strong>
+                <p>Memory Utilisation</p>
+                <div class="metric-bar"><span id="memoryBar2" style="width:52%"></span></div>
+            </div>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:20px">
+            These values are simulated for the website demonstration and are not readings from actual laboratory computers.
+        </p>
+    </div>
+</section>
+
+<section class="page" id="admin">
+    <div class="welcome">
+        <div>
+            <h1>Administration</h1>
+            <p>Manage laboratory resources and system records.</p>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Computer Management</h3>
+                <p>Change the availability of laboratory computers.</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Computer</th>
+                        <th>Laboratory</th>
+                        <th>Current Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTable"></tbody>
+            </table>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>System Data</h3>
+                <p>Manage the locally stored demonstration records.</p>
+            </div>
+        </div>
+        <button class="btn btn-danger" onclick="resetData()">Reset All Demo Data</button>
+    </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const labs = ["Computer Lab 1", "Computer Lab 2", "Computer Lab 3"];
+
+const initialComputers = labs.flatMap((lab, index) =>
+    Array.from({length: 8}, (_, i) => ({
+        id: "PC-" + (index + 1) + String(i + 1).padStart(2, "0"),
+        lab,
+        status: "Available"
+    }))
+);
+
+let computers = JSON.parse(localStorage.getItem("campusComputers")) || initialComputers;
+let bookings = JSON.parse(localStorage.getItem("campusBookings")) || [];
+let cpu = 35;
+let memory = 52;
+
+const titles = {
+    dashboard: "Dashboard Overview",
+    labs: "Laboratory Monitoring",
+    computers: "Computer Status",
+    reserve: "Computer Reservation",
+    history: "Usage History",
+    metrics: "Resource Monitoring",
+    admin: "Administration"
+};
+
+function saveData() {
+    localStorage.setItem("campusComputers", JSON.stringify(computers));
+    localStorage.setItem("campusBookings", JSON.stringify(bookings));
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.style.display = "block";
+    setTimeout(() => toast.style.display = "none", 3000);
+}
+
+function showPage(page) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(b => {
+        b.classList.toggle("active", b.dataset.page === page);
+    });
+
+    document.getElementById("pageTitle").textContent = titles[page];
+    document.getElementById("sidebar").classList.remove("open");
+    renderAll();
+}
+
+document.querySelectorAll(".nav-item").forEach(button => {
+    button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+document.getElementById("menuButton").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+});
+
+document.getElementById("currentDate").textContent =
+    new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+document.getElementById("bookingDate").min =
+    new Date().toLocaleDateString("en-CA");
+
+function getCurrentStatus(computer) {
+    if (computer.status === "Unavailable") return "Unavailable";
+
+    const now = new Date();
+
+    const active = bookings.find(b => {
+        if (b.computer !== computer.id || b.date !== now.toLocaleDateString("en-CA")) return false;
+        if (b.status !== "Reserved" && b.status !== "Occupied") return false;
+
+        const start = new Date(b.date + "T" + b.start);
+        const end = new Date(b.date + "T" + b.end);
+
+        return now >= start && now < end;
+    });
+
+    if (active) return "Occupied";
+
+    return "Available";
+}
+
+function getFutureReservations(computerId) {
+    return bookings.filter(b =>
+        b.computer === computerId &&
+        (b.status === "Reserved" || b.status === "Occupied")
+    );
+}
+
+function getLabCounts(lab) {
+    const list = computers.filter(c => c.lab === lab);
+    return {
+        total: list.length,
+        available: list.filter(c => getCurrentStatus(c) === "Available").length,
+        occupied: list.filter(c => getCurrentStatus(c) === "Occupied").length,
+        reserved: list.filter(c => getFutureReservations(c.id).some(b =>
+            b.status === "Reserved" &&
+            new Date(b.date + "T" + b.start) > new Date()
+        )).length
+    };
+}
+
+function renderStats() {
+    const total = computers.length;
+    const available = computers.filter(c => getCurrentStatus(c) === "Available").length;
+    const occupied = computers.filter(c => getCurrentStatus(c) === "Occupied").length;
+    const reserved = computers.filter(c => getFutureReservations(c.id).some(b =>
+        b.status === "Reserved" &&
+        new Date(b.date + "T" + b.start) > new Date()
+    )).length;
+
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("availableCount").textContent = available;
+    document.getElementById("occupiedCount").textContent = occupied;
+    document.getElementById("reservedCount").textContent = reserved;
+
+    document.getElementById("activeSessions").textContent = occupied;
+    document.getElementById("utilisation").textContent =
+        Math.round(occupied / Math.max(total, 1) * 100) + "%";
+}
+
+function renderLabs() {
+    const html = labs.map(lab => {
+        const count = getLabCounts(lab);
+        const percent = Math.round(count.available / count.total * 100);
+
+        return `
+            <div class="lab-card">
+                <h4>🏢 ${lab}</h4>
+                <p>${count.total} Computers Registered</p>
+                <div class="progress">
+                    <span style="width:${percent}%"></span>
+                </div>
+                <div class="lab-numbers">
+                    <span>${count.available} Available</span>
+                    <span>${count.occupied} Occupied</span>
+                </div>
+                <p>Reserved: ${count.reserved}</p>
+            </div>
+        `;
+    }).join("");
+
+    document.getElementById("dashboardLabs").innerHTML = html;
+    document.getElementById("allLabs").innerHTML = html;
+}
+
+function renderComputers() {
+    const search = (document.getElementById("computerSearch").value || "").toLowerCase();
+    const statusFilter = document.getElementById("computerFilter").value;
+    const labFilter = document.getElementById("labFilter").value;
+
+    const list = computers.filter(c => {
+        const status = getCurrentStatus(c);
+        return c.id.toLowerCase().includes(search) &&
+            (statusFilter === "All" || status === statusFilter) &&
+            (labFilter === "All" || c.lab === labFilter);
+    });
+
+    document.getElementById("computerGrid").innerHTML = list.length ? list.map(c => {
+        const status = getCurrentStatus(c);
+        return `
+            <div class="computer">
+                <div class="computer-top">
+                    <span class="computer-icon">🖥️</span>
+                    <span class="status ${status.toLowerCase()}">${status}</span>
+                </div>
+                <h4>${c.id}</h4>
+                <p>${c.lab}</p>
+                <p>Campus Computer Resource</p>
+                ${status === "Available" ? `<button class="btn btn-light btn-small" style="margin-top:12px" onclick="selectComputer('${c.id}')">Book Now</button>` : ""}
+            </div>
+        `;
+    }).join("") : `<div class="empty">No computers found.</div>`;
+}
+
+function selectComputer(id) {
+    const computer = computers.find(c => c.id === id);
+    if (!computer) return;
+
+    showPage("reserve");
+    document.getElementById("bookingLab").value = computer.lab;
+    updateComputerOptions();
+    document.getElementById("bookingComputer").value = computer.id;
+}
+
+function updateComputerOptions() {
+    const lab = document.getElementById("bookingLab").value;
+    const select = document.getElementById("bookingComputer");
+
+    select.innerHTML = '<option value="">Select Computer</option>';
+
+    computers.filter(c => c.lab === lab).forEach(c => {
+        const option = document.createElement("option");
+        option.value = c.id;
+        option.textContent = c.id + " - " + getCurrentStatus(c);
+        option.disabled = c.status === "Unavailable";
+        select.appendChild(option);
+    });
+}
+
+document.getElementById("bookingLab").addEventListener("change", updateComputerOptions);
+
+function renderRecent() {
+    const recent = [...bookings].sort((a, b) => b.created - a.created).slice(0, 5);
+
+    document.getElementById("recentBookings").innerHTML = recent.length ? recent.map(b => `
+        <tr>
+            <td>${b.id}</td>
+            <td>${b.name}</td>
+            <td>${b.computer}</td>
+            <td>${b.lab}</td>
+            <td>${b.date}</td>
+            <td><span class="status ${b.status.toLowerCase()}">${b.status}</span></td>
+        </tr>
+    `).join("") : `<tr><td colspan="6" class="empty">No reservations yet.</td></tr>`;
+}
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("studentName").value.trim();
+    const register = document.getElementById("registerNumber").value.trim();
+    const lab = document.getElementById("bookingLab").value;
+    const computer = document.getElementById("bookingComputer").value;
+    const date = document.getElementById("bookingDate").value;
+    const start = document.getElementById("startTime").value;
+    const end = document.getElementById("endTime").value;
+    const purpose = document.getElementById("purpose").value;
+
+    if (!name || !register || !lab || !computer || !date || !start || !end || !purpose) {
+        showToast("Please complete all fields.");
+        return;
+    }
+
+    const startDate = new Date(date + "T" + start);
+    const endDate = new Date(date + "T" + end);
+
+    if (startDate <= new Date()) {
+        showToast("Please select a future time.");
+        return;
+    }
+
+    if (endDate <= startDate) {
+        showToast("End time must be after start time.");
+        return;
+    }
+
+    const selected = computers.find(c => c.id === computer);
+
+    if (!selected || selected.status === "Unavailable") {
+        showToast("This computer is unavailable.");
+        return;
+    }
+
+    const conflict = bookings.some(b => {
+        if (b.computer !== computer || b.date !== date) return false;
+        if (b.status !== "Reserved" && b.status !== "Occupied") return false;
+
+        return start < b.end && end > b.start;
+    });
+
+    if (conflict) {
+        showToast("Booking conflict! Choose another time slot.");
+        return;
+    }
+
+    const booking = {
+        id: "BK" + Date.now().toString().slice(-7),
+        name,
+        register,
+        lab,
+        computer,
+        date,
+        start,
+        end,
+        purpose,
+        status: "Reserved",
+        created: Date.now()
+    };
+
+    bookings.push(booking);
+    saveData();
+    this.reset();
+    updateComputerOptions();
+    renderAll();
+    showToast("Computer reserved successfully!");
+    showPage("history");
+});
+
+function renderHistory() {
+    const search = (document.getElementById("historySearch").value || "").toLowerCase();
+    const status = document.getElementById("historyStatus").value;
+
+    const list = [...bookings].sort((a, b) => b.created - a.created).filter(b => {
+        const match = [b.name, b.register, b.computer, b.id].join(" ").toLowerCase().includes(search);
+        return match && (status === "All" || b.status === status);
+    });
+
+    document.getElementById("historyTable").innerHTML = list.length ? list.map(b => `
+        <tr>
+            <td>${b.id}</td>
+            <td>${b.name}</td>
+            <td>${b.register}</td>
+            <td>${b.computer}</td>
+            <td>${b.lab}</td>
+            <td>${b.date}</td>
+            <td>${b.start} - ${b.end}</td>
+            <td>${b.purpose}</td>
+            <td><span class="status ${b.status.toLowerCase()}">${b.status}</span></td>
+            <td>
+                ${b.status === "Reserved" ? `<button class="btn btn-small" onclick="occupyBooking('${b.id}')">Start</button> <button class="btn btn-danger btn-small" onclick="cancelBooking('${b.id}')">Cancel</button>` : ""}
+                ${b.status === "Occupied" ? `<button class="btn btn-small" onclick="releaseBooking('${b.id}')">Release</button>` : ""}
+            </td>
+        </tr>
+    `).join("") : `<tr><td colspan="10" class="empty">No reservation records found.</td></tr>`;
+}
+
+function occupyBooking(id) {
+    const booking = bookings.find(b => b.id === id);
+    if (!booking || booking.status !== "Reserved") return;
+
+    if (booking.date !== new Date().toLocaleDateString("en-CA")) {
+        showToast("Only today's reservations can be started.");
+        return;
+    }
+
+    const now = new Date();
+    const start = new Date(booking.date + "T" + booking.start);
+    const end = new Date(booking.date + "T" + booking.end);
+
+    if (now < start || now >= end) {
+        showToast("This reservation is outside its booking time.");
+        return;
+    }
+
+    booking.status = "Occupied";
+    saveData();
+    renderAll();
+    showToast("Computer session started.");
+}
+
+function releaseBooking(id) {
+    const booking = bookings.find(b => b.id === id);
+    if (!booking || booking.status !== "Occupied") return;
+
+    booking.status = "Completed";
+    saveData();
+    renderAll();
+    showToast("Computer released successfully.");
+}
+
+function cancelBooking(id) {
+    const booking = bookings.find(b => b.id === id);
+    if (!booking || booking.status !== "Reserved") return;
+
+    if (!confirm("Are you sure you want to cancel this reservation?")) return;
+
+    booking.status = "Cancelled";
+    saveData();
+    renderAll();
+    showToast("Reservation cancelled.");
+}
+
+function renderAdmin() {
+    document.getElementById("adminTable").innerHTML = computers.map(c => `
+        <tr>
+            <td>${c.id}</td>
+            <td>${c.lab}</td>
+            <td><span class="status ${getCurrentStatus(c).toLowerCase()}">${getCurrentStatus(c)}</span></td>
+            <td>
+                <select onchange="changeComputerStatus('${c.id}',this.value)">
+                    <option value="Available" ${c.status === "Available" ? "selected" : ""}>Available</option>
+                    <option value="Unavailable" ${c.status === "Unavailable" ? "selected" : ""}>Unavailable</option>
+                </select>
+            </td>
+        </tr>
+    `).join("");
+}
+
+function changeComputerStatus(id, status) {
+    const computer = computers.find(c => c.id === id);
+    if (!computer) return;
+
+    if (status === "Unavailable" && getFutureReservations(id).length) {
+        showToast("Cancel existing bookings before disabling this computer.");
+        renderAdmin();
+        return;
+    }
+
+    computer.status = status;
+    saveData();
+    renderAll();
+    showToast("Computer status updated.");
+}
+
+function updateMetrics() {
+    cpu = Math.floor(Math.random() * 45) + 25;
+    memory = Math.floor(Math.random() * 40) + 35;
+
+    document.getElementById("cpuValue").textContent = cpu + "%";
+    document.getElementById("memoryValue").textContent = memory + "%";
+    document.getElementById("cpuValue2").textContent = cpu + "%";
+    document.getElementById("memoryValue2").textContent = memory + "%";
+    document.getElementById("cpuBig").textContent = cpu + "%";
+    document.getElementById("memoryBig").textContent = memory + "%";
+
+    document.getElementById("cpuBar").style.width = cpu + "%";
+    document.getElementById("memoryBar").style.width = memory + "%";
+    document.getElementById("cpuBar2").style.width = cpu + "%";
+    document.getElementById("memoryBar2").style.width = memory + "%";
+
+    renderStats();
+}
+
+function exportHistory() {
+    if (!bookings.length) {
+        showToast("There are no records to export.");
+        return;
+    }
+
+    const columns = ["Booking ID", "Name", "Register ID", "Laboratory", "Computer", "Date", "Start", "End", "Purpose", "Status"];
+    const rows = bookings.map(b => [
+        b.id, b.name, b.register, b.lab, b.computer,
+        b.date, b.start, b.end, b.purpose, b.status
+    ]);
+
+    const csv = [columns, ...rows].map(row =>
+        row.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(",")
+    ).join("\n");
+
+    const blob = new Blob([csv], {type: "text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "campus_lab_usage_history.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast("History exported successfully.");
+}
+
+function resetData() {
+    if (!confirm("This will delete all saved reservations and restore the demo computers. Continue?")) return;
+
+    computers = initialComputers.map(c => ({...c}));
+    bookings = [];
+    saveData();
+    renderAll();
+    showToast("Demo data reset successfully.");
+}
+
+document.getElementById("computerSearch").addEventListener("input", renderComputers);
+document.getElementById("computerFilter").addEventListener("change", renderComputers);
+document.getElementById("labFilter").addEventListener("change", renderComputers);
+document.getElementById("historySearch").addEventListener("input", renderHistory);
+document.getElementById("historyStatus").addEventListener("change", renderHistory);
+
+function renderAll() {
+    renderStats();
+    renderLabs();
+    renderComputers();
+    renderRecent();
+    renderHistory();
+    renderAdmin();
+    updateComputerOptions();
+}
+
+renderAll();
+updateMetrics();
+setInterval(renderAll, 30000);
+</script>
+
+</body>
+</html>
